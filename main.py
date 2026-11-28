@@ -1,6 +1,9 @@
 from dotenv import load_dotenv
 from openai import OpenAI
 import os
+import re
+import json
+import pandas as pd
 
 
 def check_gitignore():
@@ -22,5 +25,19 @@ def check_gitignore():
         print(".gitignore created and .env added to it")
 
 
+def load_dataset(path):
+    df = pd.read_csv(path)
+    if (df is not None) and (not df.empty):
+        print("Dataset loaded successfully.")
+        print(df.head())
+    else:
+        print("Failed to load dataset.")
+
+    return df
+
+
 if __name__ == "__main__":
+    DATASET_PATH = "data/coffee_sales.csv"
+
     check_gitignore()
+    load_dataset(DATASET_PATH)
