@@ -421,6 +421,7 @@ def reflect_all(
                 temperature=0,
                 max_tokens=16000,
                 timeout=300,
+                extra_body={"reasoning": {"effort": "low"}},
             )
             print("[reflect_all] vision OK")
             break
@@ -451,6 +452,7 @@ def reflect_all(
             temperature=0,
             max_tokens=16000,
             timeout=300,
+            extra_body={"reasoning": {"effort": "low"}},
         )
 
     # --- parse (بدون تغییر) ---
@@ -586,7 +588,8 @@ def _run_script(path):
 if __name__ == "__main__":
 
     DATASET_PATH = "data/coffee_sales.csv"
-    MODEL_ID = "arad/model-d2b260a8dd035d4735facc72219f20f8"
+    MODEL_ID = "arad/model-d2b260a8dd035d4735facc72219f20f8"  # deepseek v4.1 flash 1017
+
     V1_DIR = "output_version/v1"
     V2_DIR = "output_version/v2"
 
